@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pago | BENDORMA</title>
+  <meta name="description" content="Finaliza tu compra de forma segura en BENDORMA.">
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function(){try{var t=localStorage.getItem('theme');if(!t){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html#inicio" aria-label="BENDORMA, inicio">
+      <img src="img/logo_b.png" alt="BENDORMA" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'">
+      <span class="brand-fallback">BENDORMA</span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" aria-label="Principal">
+      <ul class="menu">
+        <li><a href="index.html#tienda">Tienda</a></li>
+        <li><a href="index.html#servicios">Servicios</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+        <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo claro" aria-pressed="true" title="Modo claro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        </button></li>
+        <li><a class="cart-link" href="pago.html" aria-label="Ver carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </a></li>
+        <li><a class="btn primary small" href="index.html#contacto">Cotizar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="checkout-page">
+  <div class="wrap">
+    <a class="back-link" href="index.html#catalogo">← Seguir comprando</a>
+    <span class="mono">Pago seguro</span>
+    <h1 style="font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;margin:.5rem 0 1.6rem">Finaliza tu compra</h1>
+
+    <div id="checkoutView" class="checkout-layout">
+      <div>
+        <section class="panel">
+          <h2>Datos de contacto</h2>
+          <div class="form-grid">
+            <div class="field"><label for="payNombre">Nombre completo</label><input id="payNombre" autocomplete="name" required></div>
+            <div class="field"><label for="payCorreo">Correo</label><input id="payCorreo" type="email" autocomplete="email" required></div>
+            <div class="field full"><label for="payTel">Teléfono</label><input id="payTel" type="tel" autocomplete="tel" required></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Datos de entrega</h2>
+          <p style="color:var(--ink-soft);font-size:.92rem;margin:-.4rem 0 1rem 0">El costo y tiempo de envío se coordinan contigo después de confirmar tu pedido.</p>
+          <div class="form-grid">
+            <div class="field full"><label for="payDir">Dirección</label><input id="payDir" autocomplete="street-address" placeholder="Calle, número, colonia" required></div>
+            <div class="field"><label for="payCiudad">Ciudad</label><input id="payCiudad" autocomplete="address-level2" required></div>
+            <div class="field"><label for="payEstado">Estado</label><input id="payEstado" autocomplete="address-level1" required></div>
+            <div class="field"><label for="payCP">Código postal</label><input id="payCP" autocomplete="postal-code" inputmode="numeric" required></div>
+            <div class="field"><label for="payNotas">Nota (opcional)</label><input id="payNotas" placeholder="Referencias de entrega"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Pago con tarjeta</h2>
+          <div class="secure-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+            <span>Transacción protegida. Tus datos se tratan con confidencialidad.</span>
+          </div>
+          <div class="card-brands" aria-label="Tarjetas aceptadas">
+            <span>VISA</span><span>Mastercard</span><span>AMEX</span>
+          </div>
+          <div class="form-grid">
+            <div class="field full"><label for="payCardName">Nombre en la tarjeta</label><input id="payCardName" autocomplete="cc-name" placeholder="Como aparece en la tarjeta" required></div>
+            <div class="field full"><label for="payCardNum">Número de tarjeta</label><input id="payCardNum" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19" required></div>
+            <div class="field"><label for="payCardExp">Vencimiento</label><input id="payCardExp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5" required></div>
+            <div class="field"><label for="payCardCvv">CVV</label><input id="payCardCvv" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" required></div>
+          </div>
+          <div class="pay-actions">
+            <button type="button" class="btn primary" id="payBtn">Pagar ahora</button>
+            <p class="pay-status" id="payStatus" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="panel" aria-label="Resumen del pedido">
+        <h2>Resumen del pedido</h2>
+        <div id="orderItems" class="order-items"></div>
+        <div class="summary-lines">
+          <div class="summary-line"><span>Subtotal</span><span id="sumSubtotal">$0 MXN</span></div>
+          <div class="summary-line"><span>Envío</span><span id="sumShipping">A coordinar</span></div>
+          <div class="summary-line total"><span>Total</span><b id="sumTotal">$0 MXN</b></div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="confirmationView" class="panel confirmation" aria-live="polite">
+      <div class="confirmation-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h2>Pago aprobado</h2>
+      <p>Tu pedido fue confirmado correctamente. En breve nos pondremos en contacto contigo para coordinar la entrega.</p>
+      <div class="order-id" id="orderId"></div>
+      <div class="confirmation-details">
+        <div id="confirmItems" class="order-items" style="margin-bottom:1rem"></div>
+        <div class="summary-lines" style="margin-top:0">
+          <div class="summary-line"><span>Subtotal</span><span id="confirmSubtotal"></span></div>
+          <div class="summary-line"><span>Envío</span><span>A coordinar</span></div>
+          <div class="summary-line total"><span>Total</span><b id="confirmTotal"></b></div>
+        </div>
+        <p style="margin-top:1rem;font-size:.9rem;color:var(--ink-soft)"><b>Contacto:</b> <span id="confirmContact"></span></p>
+        <p style="margin-top:.25rem;font-size:.9rem;color:var(--ink-soft)"><b>Entrega:</b> <span id="confirmAddress"></span></p>
+      </div>
+      <div class="confirmation-actions">
+        <a class="btn primary" href="index.html#catalogo">Seguir comprando</a>
+        <a class="btn" href="index.html#inicio">Ir al inicio</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <img src="img/logo_b.png" alt="BENDORMA" style="height:72px;width:auto" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'">
+        <b class="brand-fallback" style="font:800 1.4rem var(--f-display);display:none">BENDORMA</b>
+      </div>
+      <small>Comercio de tecnología y equipos · Consultoría · Informática · Soporte técnico</small>
+    </div>
+    <ul>
+      <li><a href="index.html#tienda">Tienda</a></li>
+      <li><a href="index.html#servicios">Servicios</a></li>
+      <li><a href="index.html#contacto">Contacto</a></li>
+      <li><a href="index.html#aviso">Aviso de Privacidad</a></li>
+      <li><a href="index.html#terminos">Términos y Condiciones</a></li>
+    </ul>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="https://wa.me/523310641872?text=Hola%20BENDORMA%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.02 24h.01c6.62 0 11.99-5.37 12-12 0-3.2-1.25-6.21-3.51-8.52zM12.03 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.46 4.45-9.9 9.92-9.9a9.84 9.84 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.9-9.98 9.9zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script src="js/app.js"></script>
+<script>
+  (function () {
+    var B = window.BENDORMA;
+    if (!B) return;
+
+    var itemsEl = document.getElementById('orderItems');
+    var subtotalEl = document.getElementById('sumSubtotal');
+    var totalEl = document.getElementById('sumTotal');
+    var payBtn = document.getElementById('payBtn');
+    var payStatus = document.getElementById('payStatus');
+    var checkoutView = document.getElementById('checkoutView');
+    var confirmationView = document.getElementById('confirmationView');
+
+    function money(n) { return '$' + B.formatPrecio(n) + ' MXN'; }
+
+    function renderCart() {
+      var cart = B.getCart();
+      itemsEl.innerHTML = '';
+      if (!cart.length) {
+        itemsEl.innerHTML = '<div class="empty-cart"><p>Tu carrito está vacío.</p><a class="btn primary" href="index.html#catalogo">Ver productos</a></div>';
+        subtotalEl.textContent = money(0);
+        totalEl.textContent = money(0);
+        payBtn.disabled = true;
+        payBtn.style.opacity = '.6';
+        return;
+      }
+      payBtn.disabled = false;
+      payBtn.style.opacity = '1';
+      cart.forEach(function (item) {
+        var row = document.createElement('div');
+        row.className = 'order-item';
+        row.innerHTML =
+          '<img src="' + item.img + '" alt="' + String(item.nombre).replace(/"/g,'&quot;') + '">' +
+          '<div>' +
+            '<h4>' + item.nombre + '</h4>' +
+            '<div class="meta">' + B.categoriaLabel(item.categoria) + '</div>' +
+            '<div class="order-qty">' +
+              '<button type="button" aria-label="Disminuir" data-dec="' + item.id + '">−</button>' +
+              '<span>' + item.qty + '</span>' +
+              '<button type="button" aria-label="Aumentar" data-inc="' + item.id + '">+</button>' +
+            '</div>' +
+            '<button type="button" class="remove" data-remove="' + item.id + '">Quitar</button>' +
+          '</div>' +
+          '<div class="price">' + money(item.precio * item.qty) + '</div>';
+        itemsEl.appendChild(row);
+      });
+      var total = B.cartTotal(cart);
+      subtotalEl.textContent = money(total);
+      totalEl.textContent = money(total);
+    }
+
+    itemsEl.addEventListener('click', function (e) {
+      var dec = e.target.closest('[data-dec]');
+      var inc = e.target.closest('[data-inc]');
+      var rem = e.target.closest('[data-remove]');
+      if (dec) {
+        var id = parseInt(dec.getAttribute('data-dec'), 10);
+        var cart = B.getCart();
+        var it = cart.find(function(x){ return x.id === id; });
+        if (it) B.setCartQty(id, it.qty - 1);
+        renderCart();
+      } else if (inc) {
+        var id2 = parseInt(inc.getAttribute('data-inc'), 10);
+        var cart2 = B.getCart();
+        var it2 = cart2.find(function(x){ return x.id === id2; });
+        if (it2) B.setCartQty(id2, it2.qty + 1);
+        renderCart();
+      } else if (rem) {
+        B.removeFromCart(parseInt(rem.getAttribute('data-remove'), 10));
+        renderCart();
+      }
+    });
+
+    // Formato tarjeta
+    var cardNum = document.getElementById('payCardNum');
+    var cardExp = document.getElementById('payCardExp');
+    var cardCvv = document.getElementById('payCardCvv');
+
+    cardNum.addEventListener('input', function () {
+      var digits = this.value.replace(/\D/g, '').slice(0, 16);
+      this.value = digits.replace(/(.{4})/g, '$1 ').trim();
+    });
+    cardExp.addEventListener('input', function () {
+      var digits = this.value.replace(/\D/g, '').slice(0, 4);
+      if (digits.length > 2) this.value = digits.slice(0,2) + '/' + digits.slice(2);
+      else this.value = digits;
+    });
+    cardCvv.addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 4);
+    });
+
+    function val(id) { return (document.getElementById(id).value || '').trim(); }
+    function setStatus(msg, err) {
+      payStatus.textContent = msg;
+      payStatus.className = 'pay-status' + (err ? ' error' : '');
+    }
+    function luhn(num) {
+      var s = num.replace(/\s+/g, '');
+      if (!/^\d{13,19}$/.test(s)) return false;
+      var sum = 0, dbl = false;
+      for (var i = s.length - 1; i >= 0; i--) {
+        var d = parseInt(s.charAt(i), 10);
+        if (dbl) { d *= 2; if (d > 9) d -= 9; }
+        sum += d; dbl = !dbl;
+      }
+      return sum % 10 === 0;
+    }
+    function validExp(v) {
+      var m = v.match(/^(\d{2})\/(\d{2})$/);
+      if (!m) return false;
+      var mm = parseInt(m[1], 10), yy = parseInt(m[2], 10);
+      if (mm < 1 || mm > 12) return false;
+      var now = new Date();
+      var curYY = now.getFullYear() % 100;
+      var curMM = now.getMonth() + 1;
+      if (yy < curYY) return false;
+      if (yy === curYY && mm < curMM) return false;
+      return true;
+    }
+
+    payBtn.addEventListener('click', function () {
+      var cart = B.getCart();
+      if (!cart.length) { setStatus('Tu carrito está vacío.', true); return; }
+
+      var nombre = val('payNombre');
+      var correo = val('payCorreo');
+      var tel = val('payTel');
+      var dir = val('payDir');
+      var ciudad = val('payCiudad');
+      var estado = val('payEstado');
+      var cp = val('payCP');
+      var notas = val('payNotas');
+      var cardName = val('payCardName');
+      var num = val('payCardNum');
+      var exp = val('payCardExp');
+      var cvv = val('payCardCvv');
+
+      if (!nombre || !correo || !tel || !dir || !ciudad || !estado || !cp || !cardName || !num || !exp || !cvv) {
+        setStatus('Completa todos los campos obligatorios para continuar.', true); return;
+      }
+      if (!/\S+@\S+\.\S+/.test(correo)) { setStatus('Escribe un correo válido.', true); return; }
+      if (!luhn(num)) { setStatus('Verifica el número de tarjeta.', true); return; }
+      if (!validExp(exp)) { setStatus('Verifica la fecha de vencimiento (MM/AA).', true); return; }
+      if (!/^\d{3,4}$/.test(cvv)) { setStatus('Verifica el CVV.', true); return; }
+
+      payBtn.disabled = true;
+      payBtn.textContent = 'Procesando pago...';
+      setStatus('Procesando tu pago de forma segura. No cierres esta ventana.');
+
+      setTimeout(function () {
+        var total = B.cartTotal(cart);
+        var orderId = 'BD-' + Date.now().toString().slice(-8) + '-' + Math.floor(100 + Math.random() * 900);
+        var order = {
+          id: orderId,
+          date: new Date().toISOString(),
+          items: cart,
+          total: total,
+          customer: { nombre: nombre, correo: correo, tel: tel },
+          shipping: { dir: dir, ciudad: ciudad, estado: estado, cp: cp, notas: notas }
+        };
+        try { localStorage.setItem('bendorma_last_order', JSON.stringify(order)); } catch (e) {}
+
+        // Mostrar confirmación
+        document.getElementById('orderId').textContent = 'Pedido ' + orderId;
+        document.getElementById('confirmSubtotal').textContent = money(total);
+        document.getElementById('confirmTotal').textContent = money(total);
+        document.getElementById('confirmContact').textContent = nombre + ' · ' + correo + ' · ' + tel;
+        document.getElementById('confirmAddress').textContent = dir + ', ' + ciudad + ', ' + estado + ', C.P. ' + cp + (notas ? ' (' + notas + ')' : '');
+
+        var confirmItems = document.getElementById('confirmItems');
+        confirmItems.innerHTML = '';
+        cart.forEach(function (item) {
+          var row = document.createElement('div');
+          row.className = 'order-item';
+          row.innerHTML =
+            '<img src="' + item.img + '" alt="' + String(item.nombre).replace(/"/g,'&quot;') + '">' +
+            '<div><h4>' + item.nombre + '</h4><div class="meta">Cantidad: ' + item.qty + '</div></div>' +
+            '<div class="price">' + money(item.precio * item.qty) + '</div>';
+          confirmItems.appendChild(row);
+        });
+
+        B.saveCart([]);
+        B.updateCartCountUI();
+        checkoutView.style.display = 'none';
+        confirmationView.classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 1800);
+    });
+
+    renderCart();
+  })();
+</script>
+</body>
+</html>
